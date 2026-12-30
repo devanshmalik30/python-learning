@@ -1,41 +1,60 @@
 students = []
 
 def add_student(students):
-        student_name = input("Enter the student name: ")
-        students.append(student_name)
-        print("Student added successfully!")
+    student_name = input("Enter the student name: ")
+
+    with open("students.txt", "a") as file:
+        file.write(student_name + "\n")
+
+    print("Student added successfully!")
 
 def view_students(students):
-        if not students:
-            print("No student found")
-        else:
-            print("List of students:")
-            for student in students:
-                print(student)
+    with open("students.txt", "r") as file:
+        student_list = file.readlines()
+
+    if not student_list:
+        print("No student found!")
+
+    else:
+        print("List of students:")
+
+        for student in student_list:
+            print(student.strip())
 
 def search_student(students):
-        if not students:
-                    print("No student found")
-                    return
-        
-        search = input("Enter student name to search:")
-        if search in students:
-            print(f"{search} is found in the student list.")
-        else:
-            print(f"{search} is not found in the student list.")
+    search = input("Enter student name to search: ")
+
+    with open("students.txt", "r") as file:
+        student_list = file.readlines()
+
+    student_list = [student.strip() for student in student_list]
+
+    if search in student_list:
+        print(f"{search} is found in the student list.")
+
+    else:
+        print(f"{search} is not found in the student list.")
 
 def delete_student(students):
-        if not students:
-                    print("No student found")
-                    return
+    delete_name = input("Enter student name to delete: ")
 
-        delete_name = input("Enter student name to delete:")
-        if delete_name in students:
-            students.remove(delete_name)
-            print("Student deleted successfully!")
-        else:
-                    print("Student not found!")
+    with open("students.txt", "r") as file:
+        student_list = file.readlines()
 
+    student_list = [student.strip() for student in student_list]
+
+    if delete_name in student_list:
+        student_list.remove(delete_name)
+
+        with open("students.txt", "w") as file:
+            for student in student_list:
+                file.write(student + "\n")
+
+        print("Student deleted successfully!")
+
+    else:
+        print("Student not found!")
+        
 while True:
 
     print("===== Student Management System =====")
